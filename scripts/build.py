@@ -37,7 +37,7 @@ def render(language="zh-CN"):
             if sections[-1].count(token) != 1:
                 raise ValueError("Expected one " + token)
             sections[-1] = sections[-1].replace(token, block)
-    return ("# SheetCoach v0.1\n\n" + "\n\n".join(sections) + "\n").encode("utf-8")
+    return ("# Pocket Coach v0.1\n\n" + "\n\n".join(sections) + "\n").encode("utf-8")
 
 
 def artifacts():
