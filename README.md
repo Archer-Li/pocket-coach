@@ -13,7 +13,9 @@ Pocket Coach is free. If your AI app's free tier covers your usage, there's no e
 
 ## Get started
 
-1. Open the [full English prompt](dist/coach.en.txt), copy the entire file and paste it into an AI chat that accepts long messages. If you use project instructions, start a new chat and send “Start setup.” An assistant with GitHub access can also use the [short installer](INSTALL.en.txt) to fetch a pinned copy.
+For meal and workout tracking in one conversation, paste the [Quick Start](INSTALL.en.txt) into a new chat. It runs without fetching another prompt or connecting tools. For external storage and full setup, review the full prompt below and paste it yourself.
+
+1. Open the [full English prompt](dist/coach.en.txt), copy the entire file and paste it into an AI chat that accepts long messages. If you use project instructions, start a new chat and send “Start setup.”
 2. Share your height, weight and goal. Choose fat loss, muscle gain, maintenance or tracking only. Pocket Coach can calculate BMI when both measurements are available. Skip any details you're not ready to share.
 3. Choose where your records go, then describe your first meal or workout.
 
