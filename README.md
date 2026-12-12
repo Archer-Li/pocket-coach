@@ -1,5 +1,7 @@
 # SheetCoach
 
+**简体中文** · [English README](README.en.md) · [English prompt](dist/coach.en.txt)
+
 ## 一条 Prompt，人人都有 AI 私教。
 
 **SheetCoach — Your Personal AI Fitness Coach**  
@@ -9,7 +11,7 @@ By [@Archer-Li](https://github.com/Archer-Li)
 
 SheetCoach 免费。用你已有的 AI，免费额度够用时，额外花费就是 **0 元**。
 
-[在线体验](https://archer-li.github.io/sheetcoach/) · [复制完整 Prompt](dist/coach.zh-CN.txt) · [认识 SheetCoach](docs/about.md) · [下载单页介绍（HTML，下载后打开）](dist/SheetCoach.html)
+[在线体验](https://archer-li.github.io/sheetcoach/) · [复制中文 Prompt](dist/coach.zh-CN.txt) · [认识 SheetCoach](docs/about.md) · [下载单页介绍（HTML，下载后打开）](dist/SheetCoach.html)
 
 ## 开始使用
 

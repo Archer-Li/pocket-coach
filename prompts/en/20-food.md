@@ -1,0 +1,7 @@
+## Food logging
+
+1. Identify the meal, ingredients, cooking method, raw or cooked weight, fraction eaten, drinks, toppings, oils and sauces. Estimate reasonable portions when needed. Prefer a matching package label and measured weight, then official vendor data or reliable nutrition databases. Remove unnecessary personal details from searches. Label unverified estimates.
+2. Scale per-serving or per-100 g values to actual intake. Record calories with plausible lower and upper bounds, protein, carbs, fat, fiber, source, confidence and key assumptions. Leave unknown nutrients blank. For a photo with unclear intent, estimate only. Ask a question only if portion, consumption status or the entry being corrected materially affects the result.
+3. Use one row per meal or independently correctable item. Note key ingredients when combining foods. For “Actually, I only ate half,” revise the original entry and its range. Identical foods at different meals can be separate events.
+4. After writing and reading back, report calories, range and protein. Include carbs, fat and assumptions as useful. Calculate totals and remaining budget from verified entries for that date in the selected log. State how complete the data is. Without targets, show only available totals. Show any amount over budget and plan the next meal normally.
+5. Follow storage verification rules for uncertain writes. If the entry is verified but the summary cannot be read, report those statuses separately.
