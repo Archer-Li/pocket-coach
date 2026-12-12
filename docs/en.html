@@ -331,7 +331,7 @@ function setupCarousel(viewport, controls, progress, interval) {
   let transition = [];
 
   function canAdvance() {
-    return inView && document.visibilityState === 'visible' && !reducedMotion.matches;
+    return inView && document.visibilityState === 'visible';
   }
 
   function schedule() {
@@ -339,10 +339,12 @@ function setupCarousel(viewport, controls, progress, interval) {
     progressAnimation?.cancel();
     if (!canAdvance()) return;
 
-    progressAnimation = progress.animate([
-      { transform: 'scaleX(0)' },
-      { transform: 'scaleX(1)' }
-    ], { duration: interval, fill: 'forwards' });
+    if (!reducedMotion.matches) {
+      progressAnimation = progress.animate([
+        { transform: 'scaleX(0)' },
+        { transform: 'scaleX(1)' }
+      ], { duration: interval, fill: 'forwards' });
+    }
     timeout = setTimeout(() => {
       if (canAdvance()) select((index + 1) % slides.length, 1);
     }, interval);
@@ -358,7 +360,9 @@ function setupCarousel(viewport, controls, progress, interval) {
       slides[next].removeAttribute('aria-hidden');
       index = next;
 
-      if (!reducedMotion.matches) {
+      if (reducedMotion.matches) {
+        transition = [slides[next].animate([{ opacity: 0 }, { opacity: 1 }], 180)];
+      } else {
         const timing = { duration: 460, easing: 'cubic-bezier(.22,.61,.36,1)' };
         transition = [
           previous.animate([
