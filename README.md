@@ -4,7 +4,6 @@
 
 ## One prompt. A personal AI fitness coach for everyone.
 
-By [@Archer-Li](https://github.com/Archer-Li)
 
 Tell your AI what you ate, how much time you have to train, or what changed on the scale. Pocket Coach helps you log meals, fit workouts into your schedule and spot trends over time.
 
@@ -57,10 +56,6 @@ python -m unittest discover -s tests
 
 More documentation in Chinese: [Spreadsheet schema](docs/schema.md) · [Privacy and permissions](docs/privacy.md) · [Test scenarios](tests/scenarios.md)
 
-## License and attribution
+## License
 
-The prompts, documentation and page copy are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including commercially. When sharing, credit the author, link to the source and license, and indicate any changes. You do not need to display attribution in each private chat.
-
-> [Pocket Coach](https://github.com/Archer-Li/pocket-coach) by [@Archer-Li](https://github.com/Archer-Li) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
-The build scripts, tests and website code use the MIT license. See [LICENSE](LICENSE).
+Commercial use and adaptations are allowed. See [LICENSE](LICENSE) for attribution terms and the GitHub star exception.
