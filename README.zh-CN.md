@@ -50,4 +50,4 @@ python -m unittest discover -s tests
 
 ## 许可
 
-允许商用和修改。署名要求及 GitHub Star 免署名条款见 [LICENSE](LICENSE)。
+允许商用和修改。Prompt 和文档采用 CC BY 4.0，署名要求见 [LICENSE](LICENSE)。

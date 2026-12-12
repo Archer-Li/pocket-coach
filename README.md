@@ -58,4 +58,4 @@ More documentation in Chinese: [Spreadsheet schema](docs/schema.md) · [Privacy 
 
 ## License
 
-Commercial use and adaptations are allowed. See [LICENSE](LICENSE) for attribution terms and the GitHub star exception.
+Commercial use and adaptations are allowed. Prompts and documentation are under CC BY 4.0. See [LICENSE](LICENSE) for details.
