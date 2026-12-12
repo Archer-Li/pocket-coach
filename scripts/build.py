@@ -39,7 +39,10 @@ def main():
     license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
     template += "\n<!--\n" + license_text + "-->\n"
     rendered = template.replace("{{PROMPT}}", html.escape(expected.decode("utf-8"))).encode("utf-8")
+    site = ROOT / "docs" / "index.html"
     if args.check:
+        if not site.is_file() or site.read_bytes() != rendered:
+            parser.exit(1, "Site is missing or stale. Run python scripts/build.py.\n")
         if not page.is_file() or page.read_bytes() != rendered:
             parser.exit(1, "Landing page is missing or stale. Run python scripts/build.py.\n")
         if not OUTPUT.is_file() or OUTPUT.read_bytes() != expected:
@@ -48,6 +51,7 @@ def main():
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_bytes(expected)
         page.write_bytes(rendered)
+        site.write_bytes(rendered)
     print(f"{OUTPUT.relative_to(ROOT)} ({len(expected.decode('utf-8'))} characters)")
 
 
