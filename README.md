@@ -2,6 +2,9 @@
 
 ## 一条 Prompt，人人都有 AI 私教。
 
+**SheetCoach — Your Personal AI Fitness Coach**  
+By [@Archer-Li](https://github.com/Archer-Li)
+
 把你常用的 AI 变成专属健身与身材管理教练。**吃了什么，随口记。今天怎么练，按你的时间排。身材有没有变，看几周的趋势。**
 
 SheetCoach 免费。用你已有的 AI，免费额度够用时，额外花费就是 **0 元**。

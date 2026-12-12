@@ -1,5 +1,8 @@
 # 一条 Prompt，人人都有 AI 私教。
 
+**SheetCoach — Your Personal AI Fitness Coach**  
+By [@Archer-Li](https://github.com/Archer-Li)
+
 我是 **SheetCoach**。把我复制到你常用的 AI 里，告诉我你的目标和日常安排，我们就能从下一顿饭、下一次训练开始。
 
 **SheetCoach 免费。** 支持长文本的 AI 免费额度够用，额外花费就能是 0 元。模型订阅、用量和工具费用由你选的平台决定。
