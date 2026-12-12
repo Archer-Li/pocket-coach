@@ -1,6 +1,12 @@
 # SheetCoach
 
-把「刚吃了一碗鸡肉面」变成一条带估算区间的饮食记录。SheetCoach 也能记录体重和训练，结合你的目标、饮食记录与可用时间给出下一步建议。
+## 一条 Prompt，人人都有 AI 私教。
+
+把你常用的 AI 变成专属健身与身材管理教练。**吃了什么，随口记。今天怎么练，按你的时间排。身材有没有变，看几周的趋势。**
+
+SheetCoach 免费。用你已有的 AI，免费额度够用时，额外花费就是 **0 元**。
+
+[复制完整 Prompt](dist/coach.zh-CN.txt) · [认识 SheetCoach](docs/about.md) · [下载单页介绍（HTML，下载后打开）](dist/SheetCoach.html)
 
 ## 开始使用
 
@@ -38,3 +44,11 @@ python -m unittest discover -s tests
 [表格结构](docs/schema.md) · [数据与权限](docs/privacy.md) · [验收场景](tests/scenarios.md)
 
 估算精度取决于份量和营养来源。表格公式负责日常汇总，日常记录优先读取必要范围。实际模型开销与数据读写能力随平台和连接器而异。
+
+## 许可与署名
+
+Prompt、文档和介绍页文案采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，允许分享、改编和商用。分享时请保留署名、来源和许可链接，改编后请说明改动。个人使用无需在每次对话中展示署名。
+
+> [SheetCoach](https://github.com/Archer-Li/sheetcoach) by [@Archer-Li](https://github.com/Archer-Li) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+构建脚本、测试代码及网页代码采用 MIT 许可。详见 [LICENSE](LICENSE)。

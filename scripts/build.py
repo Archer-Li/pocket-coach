@@ -1,5 +1,6 @@
 """Build the single-paste prompt using only the Python standard library."""
 import argparse
+import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,12 +32,22 @@ def main():
     parser.add_argument("--check", action="store_true", help="Verify the committed artifact.")
     args = parser.parse_args()
     expected = render()
+    page = OUTPUT.with_name("SheetCoach.html")
+    template = (ROOT / "docs" / "landing.template.html").read_text(encoding="utf-8")
+    if template.count("{{PROMPT}}") != 1:
+        raise ValueError("Expected one prompt placeholder")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    template += "\n<!--\n" + license_text + "-->\n"
+    rendered = template.replace("{{PROMPT}}", html.escape(expected.decode("utf-8"))).encode("utf-8")
     if args.check:
+        if not page.is_file() or page.read_bytes() != rendered:
+            parser.exit(1, "Landing page is missing or stale. Run python scripts/build.py.\n")
         if not OUTPUT.is_file() or OUTPUT.read_bytes() != expected:
             parser.exit(1, "Prompt is missing or stale. Run python scripts/build.py.\n")
     else:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_bytes(expected)
+        page.write_bytes(rendered)
     print(f"{OUTPUT.relative_to(ROOT)} ({len(expected.decode('utf-8'))} characters)")
 
 
