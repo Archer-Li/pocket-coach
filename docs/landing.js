@@ -1,14 +1,3 @@
-const goals = document.querySelectorAll('.goals button');
-for (const choice of goals) {
-  choice.addEventListener('click', () => {
-    for (const button of goals) {
-      const active = button === choice;
-      button.setAttribute('aria-pressed', String(active));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
-    }
-  });
-}
-
 const field = document.querySelector('textarea');
 const statusLine = document.querySelector('[role=status]');
 let timer;
@@ -29,47 +18,90 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', copyPrompt);
 }
 
-const playback = document.getElementById('playback');
-const stages = [...document.querySelectorAll('.transport [aria-controls]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let playing = !reducedMotion.matches;
-let visible = false;
-let index = 0;
-let advance;
 
-function updatePlayback() {
-  clearTimeout(advance);
-  playback.textContent = playing ? 'Ⅱ' : '▶';
-  playback.setAttribute('aria-label', playing ? playback.dataset.pause : playback.dataset.play);
-  if (playing && visible && !document.hidden) {
-    advance = setTimeout(() => showStage((index + 1) % stages.length), 8000);
+function setupCarousel(viewport, controls, progress, interval) {
+  const buttons = [...controls.querySelectorAll('[aria-controls]')];
+  const slides = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  let index = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+  let inView = false;
+  let timeout;
+  let progressAnimation;
+  let transition = [];
+
+  function canAdvance() {
+    return inView && document.visibilityState === 'visible' && !reducedMotion.matches;
   }
-}
 
-function showStage(next) {
-  index = next;
-  stages.forEach((stage, i) => {
-    stage.setAttribute('aria-pressed', String(i === index));
-    document.getElementById(stage.getAttribute('aria-controls')).hidden = i !== index;
+  function schedule() {
+    clearTimeout(timeout);
+    progressAnimation?.cancel();
+    if (!canAdvance()) return;
+
+    progressAnimation = progress.animate([
+      { transform: 'scaleX(0)' },
+      { transform: 'scaleX(1)' }
+    ], { duration: interval, fill: 'forwards' });
+    timeout = setTimeout(() => {
+      if (canAdvance()) select((index + 1) % slides.length, 1);
+    }, interval);
+  }
+
+  function select(next, direction) {
+    if (next !== index) {
+      const previous = slides[index];
+      transition.forEach(animation => animation.cancel());
+      buttons[index].setAttribute('aria-pressed', 'false');
+      buttons[next].setAttribute('aria-pressed', 'true');
+      previous.setAttribute('aria-hidden', 'true');
+      slides[next].removeAttribute('aria-hidden');
+      index = next;
+
+      if (!reducedMotion.matches) {
+        const timing = { duration: 460, easing: 'cubic-bezier(.22,.61,.36,1)' };
+        transition = [
+          previous.animate([
+            { visibility: 'visible', transform: 'translateX(0)' },
+            { visibility: 'visible', transform: `translateX(${-direction * 100}%)` }
+          ], timing),
+          slides[next].animate([
+            { transform: `translateX(${direction * 100}%)` },
+            { transform: 'translateX(0)' }
+          ], timing)
+        ];
+      }
+    }
+    schedule();
+  }
+
+  slides.forEach((slide, i) => {
+    if (i !== index) slide.setAttribute('aria-hidden', 'true');
+    slide.removeAttribute('hidden');
+    buttons[i].addEventListener('click', () => select(i, Math.sign(i - index)));
   });
-  updatePlayback();
+
+  const threshold = 0.6;
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= threshold;
+    schedule();
+  }, { threshold }).observe(viewport);
+
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', () => {
+    transition.forEach(animation => animation.cancel());
+    schedule();
+  });
 }
 
-playback.addEventListener('click', () => {
-  playing = !playing;
-  updatePlayback();
-});
-stages.forEach((stage, i) => stage.addEventListener('click', () => {
-  playing = false;
-  showStage(i);
-}));
-document.addEventListener('visibilitychange', updatePlayback);
-reducedMotion.addEventListener('change', () => {
-  playing = !reducedMotion.matches;
-  updatePlayback();
-});
-updatePlayback();
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  updatePlayback();
-}).observe(document.querySelector('.screen'));
+setupCarousel(
+  document.querySelector('.chat-scenes'),
+  document.querySelector('.transport'),
+  document.querySelector('.chat-progress i'),
+  8000
+);
+setupCarousel(
+  document.querySelector('.goal-advice'),
+  document.querySelector('.goals'),
+  document.querySelector('.goal-progress i'),
+  7500
+);

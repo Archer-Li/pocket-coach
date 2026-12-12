@@ -75,7 +75,15 @@ footer{gap:12px}
 .chatbar .mark{--accent:#25454c;transform:skew(-23deg) scale(.72)}
 .chatbar small{margin-left:auto;color:#526368;font-size:12px;letter-spacing:0;font-weight:400}
 .stamp{text-align:center;color:#526368;font-size:12px;margin:14px 0}
+.carousel{display:grid;overflow:clip}
+.carousel > *{grid-area:1 / 1;min-width:0}
+.carousel > [aria-hidden=true]{visibility:hidden;pointer-events:none}
 .scene{min-height:415px}
+.cycle-progress{height:2px;overflow:hidden;background:#21394124}
+.cycle-progress i{display:block;height:100%;background:#315f59;transform:scaleX(0);transform-origin:left}
+.chat-progress{position:absolute;left:12px;right:12px;bottom:56px}
+.goal-progress{background:#ffffff38;margin-top:20px}
+.goal-progress i{background:var(--accent)}
 .bubble{width:fit-content;max-width:89%;padding:12px 15px;background:white;border-radius:18px;box-shadow:0 2px 8px #121e260a}
 .mine{background:#213941;color:white;margin-left:auto;border-bottom-right-radius:4px}
 .reply{margin-top:13px;border-bottom-left-radius:4px;background:#e7efda}
@@ -91,18 +99,12 @@ footer{gap:12px}
 .watch div,.support{justify-content:space-between;gap:12px}
 .watch span:first-child{color:#ff9e86}
 .watch small{color:#ced5d7}
-.transport{position:absolute;bottom:12px;left:12px;right:12px;justify-content:space-between;border-top:1px solid #dfe3df;padding-top:10px}
+.transport{position:absolute;bottom:12px;left:12px;right:12px;justify-content:space-between}
 .transport button{font-size:13px;border-radius:22px;padding:8px 10px;min-height:36px}
 .transport button[aria-pressed=true]{background:var(--ink);color:white}
-#playback{width:36px;background:#e3e8e3}
 .decision{align-self:center}
 .support{border-top:1px solid var(--line);padding-top:24px;margin-top:28px;flex-wrap:wrap}
 .support .star{background:var(--ink);color:white;font-size:14px;padding:12px 19px}
-@media(prefers-reduced-motion:no-preference){
-.scene:not([hidden]) .mine{animation:appear .42s both}
-.scene:not([hidden]) .reply{animation:appear .45s .8s both}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-}
 @media(max-width:950px){.split{gap:24px}.transport button{padding-inline:7px}}
 @media(max-width:540px){
 .links{gap:10px}.links .star{font-size:12px;gap:3px;padding:6px 8px}

@@ -81,7 +81,15 @@ footer{gap:12px}
 .chatbar .mark{--accent:#25454c;transform:skew(-23deg) scale(.72)}
 .chatbar small{margin-left:auto;color:#526368;font-size:12px;letter-spacing:0;font-weight:400}
 .stamp{text-align:center;color:#526368;font-size:12px;margin:14px 0}
+.carousel{display:grid;overflow:clip}
+.carousel > *{grid-area:1 / 1;min-width:0}
+.carousel > [aria-hidden=true]{visibility:hidden;pointer-events:none}
 .scene{min-height:415px}
+.cycle-progress{height:2px;overflow:hidden;background:#21394124}
+.cycle-progress i{display:block;height:100%;background:#315f59;transform:scaleX(0);transform-origin:left}
+.chat-progress{position:absolute;left:12px;right:12px;bottom:56px}
+.goal-progress{background:#ffffff38;margin-top:20px}
+.goal-progress i{background:var(--accent)}
 .bubble{width:fit-content;max-width:89%;padding:12px 15px;background:white;border-radius:18px;box-shadow:0 2px 8px #121e260a}
 .mine{background:#213941;color:white;margin-left:auto;border-bottom-right-radius:4px}
 .reply{margin-top:13px;border-bottom-left-radius:4px;background:#e7efda}
@@ -97,18 +105,12 @@ footer{gap:12px}
 .watch div,.support{justify-content:space-between;gap:12px}
 .watch span:first-child{color:#ff9e86}
 .watch small{color:#ced5d7}
-.transport{position:absolute;bottom:12px;left:12px;right:12px;justify-content:space-between;border-top:1px solid #dfe3df;padding-top:10px}
+.transport{position:absolute;bottom:12px;left:12px;right:12px;justify-content:space-between}
 .transport button{font-size:13px;border-radius:22px;padding:8px 10px;min-height:36px}
 .transport button[aria-pressed=true]{background:var(--ink);color:white}
-#playback{width:36px;background:#e3e8e3}
 .decision{align-self:center}
 .support{border-top:1px solid var(--line);padding-top:24px;margin-top:28px;flex-wrap:wrap}
 .support .star{background:var(--ink);color:white;font-size:14px;padding:12px 19px}
-@media(prefers-reduced-motion:no-preference){
-.scene:not([hidden]) .mine{animation:appear .42s both}
-.scene:not([hidden]) .reply{animation:appear .45s .8s both}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-}
 @media(max-width:950px){.split{gap:24px}.transport button{padding-inline:7px}}
 @media(max-width:540px){
 .links{gap:10px}.links .star{font-size:12px;gap:3px;padding:6px 8px}
@@ -139,19 +141,23 @@ footer{gap:12px}
 <div class="device">
 <div class="screen">
 <div class="chatbar"><span class="mark"></span>Pocket Coach <small>Demo chat</small></div>
+<div class="carousel chat-scenes">
 <div class="scene" id="scene0"><div class="stamp">08:10 · Voice</div><div class="bubble mine"><div class="photo breakfast"></div><div class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:17px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:5px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:13px"></i><i style="height:4px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:4px"></i> 0:06</div>A chicken baguette from Paris Baguette, plus a medium latte. I forget the sandwich name.</div><div class="bubble reply">Which country was this in? I can check the local menu and match the sandwich to your photo.</div></div>
 <div class="scene" id="scene1" hidden><div class="stamp">12:35 · Photo</div><div class="bubble mine"><div class="photo lunch"></div>Here’s lunch. I left half the rice.</div><div class="bubble reply">Counting the chicken, edamame and half the rice, I’d estimate 450–600 kcal and 30–40 g of protein. The dressing and oil make the biggest difference.</div></div>
 <div class="scene" id="scene2" hidden><div class="stamp">17:40 · Watch</div><div class="bubble mine"><div class="watch"><b>Outdoor run</b><strong>38:00</strong><div><span>♥ 148 bpm</span><span>320 kcal</span></div><div><small>Avg. heart rate</small><small>Active energy</small></div></div>That felt harder than usual.</div><div class="bubble reply">You ran for 38 minutes. How does 148 bpm compare with your usual pace on this route? The 320 kcal is a watch estimate, so I’ll keep your food budget as set.</div></div>
 <div class="scene" id="scene3" hidden><div class="stamp">18:20 · Video</div><div class="bubble mine"><div class="photo squat"><small>▶ &nbsp; 0:12</small></div>Here’s my warm-up. I’ve got 20 minutes. What should I do?</div><div class="bubble reply">Your heels look grounded from this angle. Since the run felt harder today, check how your legs feel. Here’s how I’d adapt tonight to your goal.</div></div>
-<div class="transport"><button id="playback" aria-label="Play demo" data-play="Play demo" data-pause="Pause demo">▶</button><button aria-controls="scene0" aria-pressed="true">Voice</button><button aria-controls="scene1" aria-pressed="false">Photo</button><button aria-controls="scene2" aria-pressed="false">Watch</button><button aria-controls="scene3" aria-pressed="false">Video</button></div>
+</div>
+<div class="cycle-progress chat-progress" aria-hidden="true"><i></i></div>
+<div class="transport" role="group" aria-label="Demo scenes"><button aria-controls="scene0" aria-pressed="true">Voice</button><button aria-controls="scene1" aria-pressed="false">Photo</button><button aria-controls="scene2" aria-pressed="false">Watch</button><button aria-controls="scene3" aria-pressed="false">Video</button></div>
 </div></div>
 <div class="decision"><div class="panel">
 <b id="goal">Choose your goal</b>
 <div class="goals" role="group" aria-labelledby="goal"><button aria-pressed="true" aria-controls="advice0">Fat loss</button><button aria-pressed="false" aria-controls="advice1">Muscle gain</button><button aria-pressed="false" aria-controls="advice2">Race prep</button></div>
 <div class="metric"><span><b>38 min</b>Run time</span><span><b>148 bpm</b>Avg. heart rate</span><span><b>320 kcal</b>Active estimate</span></div>
-<div aria-live="polite"><article id="advice0"><h3>Make room for recovery.</h3><p>The run felt harder than usual. Use those 20 minutes for an easy walk. Try fish, vegetables and rice for dinner. Lunch already reflects the rice you left, and the watch estimate stays separate from your food budget.</p></article>
+<div class="carousel goal-advice"><article id="advice0"><h3>Make room for recovery.</h3><p>The run felt harder than usual. Use those 20 minutes for an easy walk. Try fish, vegetables and rice for dinner. Lunch already reflects the rice you left, and the watch estimate stays separate from your food budget.</p></article>
 <article id="advice1" hidden><h3>Save legs for tomorrow.</h3><p>After a tiring 38-minute run, try two easy sets of dumbbell presses and rows if the warm-up feels good. Lunch supplied about 30–40 g of protein. Add chicken and a serving of carbs at dinner.</p></article>
 <article id="advice2" hidden><h3>Leave a little for tomorrow.</h3><p>Compare today’s effort and average heart rate with similar runs. Walk easily for 20 minutes and include carbs and protein at dinner. Check how your legs feel in the morning before deciding on intervals.</p></article></div>
+<div class="cycle-progress goal-progress" aria-hidden="true"><i></i></div>
 </div><div class="support"><b>Enjoying Pocket Coach?</b><a class="star" href="https://github.com/Archer-Li/pocket-coach" target="_blank" rel="noopener"><span aria-hidden="true">☆</span> Star on GitHub</a></div></div></div>
 <p class="note">Simulated chat with a voice transcript, watch summary and video thumbnail. Values are estimates. Voice, photo, video and web search depend on your AI app. Share watch data as a screenshot or text.</p>
 </section>
@@ -293,18 +299,7 @@ For chat-only tracking, use the same fields and clearly label temporary totals. 
 </main>
 <footer><span>Pocket Coach · <a href="https://github.com/Archer-Li/pocket-coach">@Archer-Li</a> · <a href="https://github.com/Archer-Li/pocket-coach/blob/main/LICENSE">CC BY 4.0</a></span><span>General fitness guidance only. Consult a clinician for medical advice.</span></footer>
 <div role="status"></div>
-<script>const goals = document.querySelectorAll('.goals button');
-for (const choice of goals) {
-  choice.addEventListener('click', () => {
-    for (const button of goals) {
-      const active = button === choice;
-      button.setAttribute('aria-pressed', String(active));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
-    }
-  });
-}
-
-const field = document.querySelector('textarea');
+<script>const field = document.querySelector('textarea');
 const statusLine = document.querySelector('[role=status]');
 let timer;
 async function copyPrompt() {
@@ -324,50 +319,93 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', copyPrompt);
 }
 
-const playback = document.getElementById('playback');
-const stages = [...document.querySelectorAll('.transport [aria-controls]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let playing = !reducedMotion.matches;
-let visible = false;
-let index = 0;
-let advance;
 
-function updatePlayback() {
-  clearTimeout(advance);
-  playback.textContent = playing ? 'Ⅱ' : '▶';
-  playback.setAttribute('aria-label', playing ? playback.dataset.pause : playback.dataset.play);
-  if (playing && visible && !document.hidden) {
-    advance = setTimeout(() => showStage((index + 1) % stages.length), 8000);
+function setupCarousel(viewport, controls, progress, interval) {
+  const buttons = [...controls.querySelectorAll('[aria-controls]')];
+  const slides = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  let index = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+  let inView = false;
+  let timeout;
+  let progressAnimation;
+  let transition = [];
+
+  function canAdvance() {
+    return inView && document.visibilityState === 'visible' && !reducedMotion.matches;
   }
-}
 
-function showStage(next) {
-  index = next;
-  stages.forEach((stage, i) => {
-    stage.setAttribute('aria-pressed', String(i === index));
-    document.getElementById(stage.getAttribute('aria-controls')).hidden = i !== index;
+  function schedule() {
+    clearTimeout(timeout);
+    progressAnimation?.cancel();
+    if (!canAdvance()) return;
+
+    progressAnimation = progress.animate([
+      { transform: 'scaleX(0)' },
+      { transform: 'scaleX(1)' }
+    ], { duration: interval, fill: 'forwards' });
+    timeout = setTimeout(() => {
+      if (canAdvance()) select((index + 1) % slides.length, 1);
+    }, interval);
+  }
+
+  function select(next, direction) {
+    if (next !== index) {
+      const previous = slides[index];
+      transition.forEach(animation => animation.cancel());
+      buttons[index].setAttribute('aria-pressed', 'false');
+      buttons[next].setAttribute('aria-pressed', 'true');
+      previous.setAttribute('aria-hidden', 'true');
+      slides[next].removeAttribute('aria-hidden');
+      index = next;
+
+      if (!reducedMotion.matches) {
+        const timing = { duration: 460, easing: 'cubic-bezier(.22,.61,.36,1)' };
+        transition = [
+          previous.animate([
+            { visibility: 'visible', transform: 'translateX(0)' },
+            { visibility: 'visible', transform: `translateX(${-direction * 100}%)` }
+          ], timing),
+          slides[next].animate([
+            { transform: `translateX(${direction * 100}%)` },
+            { transform: 'translateX(0)' }
+          ], timing)
+        ];
+      }
+    }
+    schedule();
+  }
+
+  slides.forEach((slide, i) => {
+    if (i !== index) slide.setAttribute('aria-hidden', 'true');
+    slide.removeAttribute('hidden');
+    buttons[i].addEventListener('click', () => select(i, Math.sign(i - index)));
   });
-  updatePlayback();
+
+  const threshold = 0.6;
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= threshold;
+    schedule();
+  }, { threshold }).observe(viewport);
+
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', () => {
+    transition.forEach(animation => animation.cancel());
+    schedule();
+  });
 }
 
-playback.addEventListener('click', () => {
-  playing = !playing;
-  updatePlayback();
-});
-stages.forEach((stage, i) => stage.addEventListener('click', () => {
-  playing = false;
-  showStage(i);
-}));
-document.addEventListener('visibilitychange', updatePlayback);
-reducedMotion.addEventListener('change', () => {
-  playing = !reducedMotion.matches;
-  updatePlayback();
-});
-updatePlayback();
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  updatePlayback();
-}).observe(document.querySelector('.screen'));
+setupCarousel(
+  document.querySelector('.chat-scenes'),
+  document.querySelector('.transport'),
+  document.querySelector('.chat-progress i'),
+  8000
+);
+setupCarousel(
+  document.querySelector('.goal-advice'),
+  document.querySelector('.goals'),
+  document.querySelector('.goal-progress i'),
+  7500
+);
 </script>
 </body>
 </html>
