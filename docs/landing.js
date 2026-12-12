@@ -28,3 +28,48 @@ async function copyPrompt() {
 for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', copyPrompt);
 }
+
+const playback = document.getElementById('playback');
+const stages = [...document.querySelectorAll('.transport [aria-controls]')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let playing = !reducedMotion.matches;
+let visible = false;
+let index = 0;
+let advance;
+
+function updatePlayback() {
+  clearTimeout(advance);
+  playback.textContent = playing ? 'Ⅱ' : '▶';
+  playback.setAttribute('aria-label', playing ? playback.dataset.pause : playback.dataset.play);
+  if (playing && visible && !document.hidden) {
+    advance = setTimeout(() => showStage((index + 1) % stages.length), 8000);
+  }
+}
+
+function showStage(next) {
+  index = next;
+  stages.forEach((stage, i) => {
+    stage.setAttribute('aria-pressed', String(i === index));
+    document.getElementById(stage.getAttribute('aria-controls')).hidden = i !== index;
+  });
+  updatePlayback();
+}
+
+playback.addEventListener('click', () => {
+  playing = !playing;
+  updatePlayback();
+});
+stages.forEach((stage, i) => stage.addEventListener('click', () => {
+  playing = false;
+  showStage(i);
+}));
+document.addEventListener('visibilitychange', updatePlayback);
+reducedMotion.addEventListener('change', () => {
+  playing = !reducedMotion.matches;
+  updatePlayback();
+});
+updatePlayback();
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  updatePlayback();
+}).observe(document.querySelector('.screen'));

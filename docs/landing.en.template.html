@@ -10,7 +10,7 @@
 <div class="hero">
 <header>
 <div class="brand"><i class="mark" aria-hidden="true"></i>Pocket Coach</div>
-<div class="links"><a href="#day">See it in action</a><a href="{{OTHER}}" hreflang="zh-CN">简体中文</a><a href="https://github.com/Archer-Li/pocket-coach">GitHub ↗</a></div>
+<div class="links"><a href="#day">See it in action</a><a href="{{OTHER}}" hreflang="zh-CN">简体中文</a><a class="star" href="https://github.com/Archer-Li/pocket-coach" target="_blank" rel="noopener"><span aria-hidden="true">☆</span> Star on GitHub</a></div>
 </header>
 <div class="intro">
 <h1>Your day.<br>Your coach.</h1>
@@ -24,19 +24,24 @@
 <div class="eyebrow">A day with Pocket Coach · Example</div>
 <h2>Same day. Different goals.</h2>
 <div class="split">
-<div><div class="event"><time>08:10</time><div><b>Voice note · Breakfast</b><p>“A chicken baguette from Paris Baguette. I forget the name. And a medium latte.” With web access, your AI can check the local menu and narrow down the serving size.</p></div></div>
-<div class="event"><time>12:35</time><div><b>Photo + text · Lunch</b><p>A photo of a chicken bowl, then “I left half the rice.” The estimate for what you ate comes to 450–600 kcal and 30–40 g of protein.</p></div></div>
-<div class="event"><time>17:40</time><div><b>Watch screenshot · Run</b><p>38 minutes, average heart rate 148 bpm, about 320 active kcal. You felt more tired than usual and have 20 minutes left to train.</p></div></div>
-<div class="event"><time>18:20</time><div><b>Video · Warm-up</b><p>Share a side view of your warm-up squats. An AI that supports video can use visible movement and your feedback to help adjust the session.</p></div></div></div>
-<div class="panel">
+<div class="device">
+<div class="screen">
+<div class="chatbar"><span class="mark"></span>Pocket Coach <small>Demo chat</small></div>
+<div class="scene" id="scene0"><div class="stamp">08:10 · Voice</div><div class="bubble mine"><div class="photo breakfast"></div><div class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:17px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:5px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:13px"></i><i style="height:4px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:4px"></i> 0:06</div>A chicken baguette from Paris Baguette, plus a medium latte. I forget the sandwich name.</div><div class="bubble reply">Which country was this in? I can check the local menu and match the sandwich to your photo.</div></div>
+<div class="scene" id="scene1" hidden><div class="stamp">12:35 · Photo</div><div class="bubble mine"><div class="photo lunch"></div>Here’s lunch. I left half the rice.</div><div class="bubble reply">Counting the chicken, edamame and half the rice, I’d estimate 450–600 kcal and 30–40 g of protein. The dressing and oil make the biggest difference.</div></div>
+<div class="scene" id="scene2" hidden><div class="stamp">17:40 · Watch</div><div class="bubble mine"><div class="watch"><b>Outdoor run</b><strong>38:00</strong><div><span>♥ 148 bpm</span><span>320 kcal</span></div><div><small>Avg. heart rate</small><small>Active energy</small></div></div>That felt harder than usual.</div><div class="bubble reply">You ran for 38 minutes. How does 148 bpm compare with your usual pace on this route? The 320 kcal is a watch estimate, so I’ll keep your food budget as set.</div></div>
+<div class="scene" id="scene3" hidden><div class="stamp">18:20 · Video</div><div class="bubble mine"><div class="photo squat"><small>▶ &nbsp; 0:12</small></div>Here’s my warm-up. I’ve got 20 minutes. What should I do?</div><div class="bubble reply">Your heels look grounded from this angle. Since the run felt harder today, check how your legs feel. Here’s how I’d adapt tonight to your goal.</div></div>
+<div class="transport"><button id="playback" aria-label="Play demo" data-play="Play demo" data-pause="Pause demo">▶</button><button aria-controls="scene0" aria-pressed="true">Voice</button><button aria-controls="scene1" aria-pressed="false">Photo</button><button aria-controls="scene2" aria-pressed="false">Watch</button><button aria-controls="scene3" aria-pressed="false">Video</button></div>
+</div></div>
+<div class="decision"><div class="panel">
 <b id="goal">Choose your goal</b>
 <div class="goals" role="group" aria-labelledby="goal"><button aria-pressed="true" aria-controls="advice0">Fat loss</button><button aria-pressed="false" aria-controls="advice1">Muscle gain</button><button aria-pressed="false" aria-controls="advice2">Race prep</button></div>
 <div class="metric"><span><b>38 min</b>Run time</span><span><b>148 bpm</b>Avg. heart rate</span><span><b>320 kcal</b>Active estimate</span></div>
 <div aria-live="polite"><article id="advice0"><h3>Make room for recovery.</h3><p>The run felt harder than usual. Use those 20 minutes for an easy walk. Try fish, vegetables and rice for dinner. Lunch already reflects the rice you left, and the watch estimate stays separate from your food budget.</p></article>
 <article id="advice1" hidden><h3>Save legs for tomorrow.</h3><p>After a tiring 38-minute run, try two easy sets of dumbbell presses and rows if the warm-up feels good. Lunch supplied about 30–40 g of protein. Add chicken and a serving of carbs at dinner.</p></article>
 <article id="advice2" hidden><h3>Leave a little for tomorrow.</h3><p>Compare today’s effort and average heart rate with similar runs. Walk easily for 20 minutes and include carbs and protein at dinner. Check how your legs feel in the morning before deciding on intervals.</p></article></div>
-</div></div>
-<p class="note">Illustrative estimates. Voice, photo, video and web search depend on your AI app. Share watch data as a screenshot or text.</p>
+</div><div class="support"><b>Enjoying Pocket Coach?</b><a class="star" href="https://github.com/Archer-Li/pocket-coach" target="_blank" rel="noopener"><span aria-hidden="true">☆</span> Star on GitHub</a></div></div></div>
+<p class="note">Simulated chat with a voice transcript, watch summary and video thumbnail. Values are estimates. Voice, photo, video and web search depend on your AI app. Share watch data as a screenshot or text.</p>
 </section>
 <section class="steps section" id="start"><h2>Start with your next meal.</h2>
 <div><h3>Paste into a new AI chat</h3>

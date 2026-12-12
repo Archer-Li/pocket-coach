@@ -63,6 +63,7 @@ def artifacts():
         yield docs / site, template.replace("{{OTHER}}", other).encode("utf-8")
         url = "https://archer-li.github.io/pocket-coach/" + other
         offline = template.replace("{{OTHER}}", url).replace(',url("ridge.png")', '')
+        offline = offline.replace('url("moments.png")', 'none').replace('</style>', '.photo{display:none}</style>')
         yield dist / f"SheetCoach{suffix}.html", offline.encode("utf-8")
 
 

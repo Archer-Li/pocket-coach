@@ -10,7 +10,7 @@
 <div class="hero">
 <header>
 <div class="brand"><i class="mark" aria-hidden="true"></i>Pocket Coach</div>
-<div class="links"><a href="#day">体验示例</a><a href="{{OTHER}}" hreflang="en">English</a><a href="https://github.com/Archer-Li/pocket-coach">GitHub ↗</a></div>
+<div class="links"><a href="#day">体验示例</a><a href="{{OTHER}}" hreflang="en">English</a><a class="star" href="https://github.com/Archer-Li/pocket-coach" target="_blank" rel="noopener"><span aria-hidden="true">☆</span> 去 GitHub 点星</a></div>
 </header>
 <div class="intro">
 <h1>你的节奏，<br>你的口袋教练。</h1>
@@ -24,19 +24,24 @@
 <div class="eyebrow">一天的记录 · 虚构示例</div>
 <h2>同样的一天，<br>换个目标试试。</h2>
 <div class="split">
-<div><div class="event"><time>08:10</time><div><b>语音 · 早餐路上</b><p>“巴黎贝甜的鸡肉法棍，名字记不全。还喝了杯中杯拿铁。” 有联网能力时，AI 可按地区查官方菜单，核对品名和份量。</p></div></div>
-<div class="event"><time>12:35</time><div><b>照片 + 文字 · 午餐</b><p>拍下鸡肉饭，再补一句“米饭剩了一半”。按实际吃下的份量，估算约 450–600 kcal，蛋白质 30–40 g。</p></div></div>
-<div class="event"><time>17:40</time><div><b>手表截图 · 跑步</b><p>跑了 38 分钟，平均心率 148 bpm，活动热量约 320 kcal。你说比平时更累，今晚还剩 20 分钟。</p></div></div>
-<div class="event"><time>18:20</time><div><b>视频 · 训练前</b><p>发一段热身深蹲的侧面视频。支持视频的 AI 可以结合画面里可见的动作和你的感受，帮你调整今晚的安排。</p></div></div></div>
-<div class="panel">
+<div class="device">
+<div class="screen">
+<div class="chatbar"><span class="mark"></span>Pocket Coach <small>对话演示</small></div>
+<div class="scene" id="scene0"><div class="stamp">08:10 · 语音</div><div class="bubble mine"><div class="photo breakfast"></div><div class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:17px"></i><i style="height:11px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:5px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:13px"></i><i style="height:4px"></i><i style="height:9px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:4px"></i> 0:06</div>巴黎贝甜的鸡肉法棍，记不清名字了。还喝了杯中杯拿铁。</div><div class="bubble reply">在哪个国家买的？我可以按当地菜单查一下，再用照片核对是不是这款。</div></div>
+<div class="scene" id="scene1" hidden><div class="stamp">12:35 · 照片</div><div class="bubble mine"><div class="photo lunch"></div>午饭吃了这碗，米饭剩了一半。</div><div class="bubble reply">鸡肉、毛豆和半份米饭，估计 450–600 kcal，蛋白质约 30–40 g。主要误差在酱汁和用油。</div></div>
+<div class="scene" id="scene2" hidden><div class="stamp">17:40 · 手表</div><div class="bubble mine"><div class="watch"><b>户外跑步</b><strong>38:00</strong><div><span>♥ 148 bpm</span><span>320 kcal</span></div><div><small>平均心率</small><small>活动热量</small></div></div>今天跑得比平时累。</div><div class="bubble reply">这次跑了 38 分钟。平均心率 148，要结合平时同配速的记录看。那 320 kcal 是手表估算，先不加到饮食预算里。</div></div>
+<div class="scene" id="scene3" hidden><div class="stamp">18:20 · 视频</div><div class="bubble mine"><div class="photo squat"><small>▶ &nbsp; 0:12</small></div>这是热身视频。只剩 20 分钟，今晚练什么？</div><div class="bubble reply">从侧面看，脚跟贴地。你刚跑完，今天又格外累，先看腿部感觉。按你的目标，我会这样安排 ↓</div></div>
+<div class="transport"><button id="playback" aria-label="播放演示" data-play="播放演示" data-pause="暂停演示">▶</button><button aria-controls="scene0" aria-pressed="true">语音</button><button aria-controls="scene1" aria-pressed="false">照片</button><button aria-controls="scene2" aria-pressed="false">手表</button><button aria-controls="scene3" aria-pressed="false">视频</button></div>
+</div></div>
+<div class="decision"><div class="panel">
 <b id="goal">选择你的目标</b>
 <div class="goals" role="group" aria-labelledby="goal"><button aria-pressed="true" aria-controls="advice0">减脂</button><button aria-pressed="false" aria-controls="advice1">增肌</button><button aria-pressed="false" aria-controls="advice2">备跑</button></div>
 <div class="metric"><span><b>38 min</b>跑步时长</span><span><b>148 bpm</b>平均心率</span><span><b>320 kcal</b>活动热量估算</span></div>
 <div aria-live="polite"><article id="advice0"><h3>今晚，把恢复排在前面。</h3><p>今天的跑步比平时费力，20 分钟可以用来散步和放松。晚餐选鱼、蔬菜和米饭。午餐的米饭已经按半份算，手表估算的 320 kcal 不会自动加进饮食预算。</p></article>
 <article id="advice1" hidden><h3>把腿部训练留到明天。</h3><p>今天已经跑了 38 分钟，又比平时累。如果热身感觉轻松，今晚可以做两组哑铃卧推和划船。午餐约有 30–40 g 蛋白质，晚餐再搭配一份鸡肉和主食。</p></article>
 <article id="advice2" hidden><h3>给下一次跑步留点余力。</h3><p>把今天的耗力感和相似路线的平时心率放在一起看。今晚用 20 分钟轻松走一走，吃顿有主食和蛋白质的晚餐。明早再根据腿部疲劳决定是否跑间歇。</p></article></div>
-</div></div>
-<p class="note">示例中的营养值和活动热量均为估算。语音、照片、视频和联网查询取决于所用 AI。手表数据来自你分享的截图或文字。</p>
+</div><div class="support"><b>喜欢口袋教练？</b><a class="star" href="https://github.com/Archer-Li/pocket-coach" target="_blank" rel="noopener"><span aria-hidden="true">☆</span> 去 GitHub 点星</a></div></div></div>
+<p class="note">模拟对话，展示语音转写、手表摘要和视频封面。营养和活动数据为估算。语音、照片、视频和联网查询取决于所用 AI。手表数据来自你分享的截图或文字。</p>
 </section>
 <section class="steps section" id="start"><h2>从下一餐开始。</h2>
 <div><h3>粘贴到新的 AI 对话</h3>
