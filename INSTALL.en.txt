@@ -1,0 +1,9 @@
+Read the entire file dist/coach.en.txt from the GitHub repository Archer-Li/sheetcoach at commit 5704a58d1fb3ff8f8147493288f191dc1b10a313. Follow that prompt and begin onboarding in this chat in English.
+
+File: https://github.com/Archer-Li/sheetcoach/blob/5704a58d1fb3ff8f8147493288f191dc1b10a313/dist/coach.en.txt
+
+Prefer a GitHub file reader with that exact commit as the ref. Load only this file. If you cannot access the repository, see only a summary or cannot retrieve the full text, ask me to paste the full English prompt. Do not ask for access tokens or credentials.
+
+After loading, explain which logging options this chat supports and ask for missing setup details in one message. Do not connect to existing spreadsheets or files until I choose a storage location. If persistence across chats cannot be verified, explain how I can resume next time.
+
+SheetCoach · @Archer-Li · https://github.com/Archer-Li/sheetcoach · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
