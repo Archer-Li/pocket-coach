@@ -1,28 +1,52 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pocket Coach — Your Personal AI Fitness Coach</title>
-<style>{{STYLE}}
-h1{font-size:clamp(38px,4.8vw,64px);line-height:1.06}aside{min-height:250px}nav button{padding:8px 9px}header{gap:10px}
-</style>
-<main>
-<header><b>Pocket Coach</b><a href="{{OTHER}}" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="https://github.com/Archer-Li/pocket-coach">GitHub ↗</a></header>
-<section><div>
-<h1>One prompt.<br>A personal AI coach <em>for everyone.</em></h1>
-<small>By <a href="https://github.com/Archer-Li">@Archer-Li</a></small>
-<p>Turn your AI chat into a fitness coach. Log meals in plain English, fit workouts into a busy day and see how your progress adds up.</p>
-<button id="copy">Copy the English prompt ↗</button><span role="status"></span>
-<small>Pocket Coach is free. Your AI app may charge for usage.</small>
+<title>Pocket Coach · Personal AI fitness coaching</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<div class="hero">
+<header>
+<div class="brand"><i class="mark" aria-hidden="true"></i>Pocket Coach</div>
+<div class="links"><a href="#day">See it in action</a><a href="{{OTHER}}" hreflang="zh-CN">简体中文</a><a href="https://github.com/Archer-Li/pocket-coach">GitHub ↗</a></div>
+</header>
+<div class="intro">
+<h1>Your day.<br>Your coach.</h1>
+<p>A meal photo, a voice note, a run on your watch. Turn your AI chat into a coach that uses all three to plan your next meal and workout.</p>
+<div class="actions"><button class="cta" data-copy>Copy full prompt <span aria-hidden="true">↗</span></button><a href="#day">Explore a day ↓</a></div>
+<span class="micro">One free prompt. Use it with the AI you already have.</span>
 </div>
-<article>What would you like to do today?<nav aria-label="Sample conversations"><button aria-pressed="true">Meals</button><button aria-pressed="false">Workouts</button><button aria-pressed="false">Trends</button></nav>
-<div aria-live="polite">
-<aside><blockquote>I had half a bowl of chicken noodles for lunch.</blockquote><strong>Pocket Coach</strong><br>Lunch · ½ bowl of chicken noodles<br>I'd estimate 270–370 kcal for half a typical bowl. The amount of oil and noodles makes the biggest difference. If this is the bowl you mentioned earlier, I can update that entry.</aside>
-<aside hidden><blockquote>I worked late. I've got 20 minutes and dumbbells.</blockquote><strong>Pocket Coach</strong><br>Warm up for 3 minutes. Spend 14 minutes rotating through goblet squats, floor presses and single-arm rows. Do 8–10 reps each and rest as needed. Cool down for 3 minutes.</aside>
-<aside hidden><blockquote>I'm up 0.6 kg today. Did I lose a month of progress?</blockquote><strong>Pocket Coach</strong><br>You averaged 75.1 kg last week and 74.8 kg this week. That's down 0.3 kg despite today's bump. Some early readings are missing, so let's hold off on changing your goal.</aside>
-</div><div style="font-size:12px;color:#b5d4c9">Fictional examples · Nutrition values are estimates</div></article></section>
-<h2>Start with one message</h2>
-<ol><li><em>01　Copy and paste</em>Paste the full prompt into an AI chat that accepts long messages.</li><li><em>02　Set your goal</em>Share your height and weight. Choose fat loss, muscle gain, maintenance or tracking only.</li><li><em>03　Log your first meal</em>Start in chat. If your AI supports it, use your own Google Sheet or local file to carry records across chats.</li></ol>
-<details><summary>Read or manually copy the full English prompt</summary><textarea data-copied=" Copied! Paste it into your AI chat." data-manual=" Text selected. Copy it manually." readonly aria-label="English prompt">{{PROMPT}}</textarea></details>
-<footer><span>Pocket Coach · <a href="https://github.com/Archer-Li">@Archer-Li</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>For general fitness guidance only. Not medical advice.</footer></main>
-<script>{{SCRIPT}}</script></html>
+</div>
+<main>
+<section class="section" id="day">
+<div class="eyebrow">A day with Pocket Coach · Example</div>
+<h2>Same day. Different goals.</h2>
+<div class="split">
+<div><div class="event"><time>08:10</time><div><b>Voice note · Breakfast</b><p>“A chicken baguette from Paris Baguette. I forget the name. And a medium latte.” With web access, your AI can check the local menu and narrow down the serving size.</p></div></div>
+<div class="event"><time>12:35</time><div><b>Photo + text · Lunch</b><p>A photo of a chicken bowl, then “I left half the rice.” The estimate for what you ate comes to 450–600 kcal and 30–40 g of protein.</p></div></div>
+<div class="event"><time>17:40</time><div><b>Watch screenshot · Run</b><p>38 minutes, average heart rate 148 bpm, about 320 active kcal. You felt more tired than usual and have 20 minutes left to train.</p></div></div>
+<div class="event"><time>18:20</time><div><b>Video · Warm-up</b><p>Share a side view of your warm-up squats. An AI that supports video can use visible movement and your feedback to help adjust the session.</p></div></div></div>
+<div class="panel">
+<b id="goal">Choose your goal</b>
+<div class="goals" role="group" aria-labelledby="goal"><button aria-pressed="true" aria-controls="advice0">Fat loss</button><button aria-pressed="false" aria-controls="advice1">Muscle gain</button><button aria-pressed="false" aria-controls="advice2">Race prep</button></div>
+<div class="metric"><span><b>38 min</b>Run time</span><span><b>148 bpm</b>Avg. heart rate</span><span><b>320 kcal</b>Active estimate</span></div>
+<div aria-live="polite"><article id="advice0"><h3>Make room for recovery.</h3><p>The run felt harder than usual. Use those 20 minutes for an easy walk. Try fish, vegetables and rice for dinner. Lunch already reflects the rice you left, and the watch estimate stays separate from your food budget.</p></article>
+<article id="advice1" hidden><h3>Save legs for tomorrow.</h3><p>After a tiring 38-minute run, try two easy sets of dumbbell presses and rows if the warm-up feels good. Lunch supplied about 30–40 g of protein. Add chicken and a serving of carbs at dinner.</p></article>
+<article id="advice2" hidden><h3>Leave a little for tomorrow.</h3><p>Compare today’s effort and average heart rate with similar runs. Walk easily for 20 minutes and include carbs and protein at dinner. Check how your legs feel in the morning before deciding on intervals.</p></article></div>
+</div></div>
+<p class="note">Illustrative estimates. Voice, photo, video and web search depend on your AI app. Share watch data as a screenshot or text.</p>
+</section>
+<section class="steps section" id="start"><h2>Start with your next meal.</h2>
+<div><h3>Paste into a new AI chat</h3>
+<p>Copy and send the full prompt, then share your goal. Start in chat or use your own Google Sheet or local file if your AI has read and write access. Your AI provider may charge for usage.</p>
+<button class="cta" data-copy>Copy full prompt <span aria-hidden="true">↗</span></button>
+<details><summary>Read or manually copy the prompt</summary><textarea readonly aria-label="Copy full prompt" data-copied="Copied. Paste it into your AI chat." data-manual="Text selected. Copy it manually.">{{PROMPT}}</textarea></details>
+</div></section>
+</main>
+<footer><span>Pocket Coach · <a href="https://github.com/Archer-Li/pocket-coach">@Archer-Li</a> · <a href="https://github.com/Archer-Li/pocket-coach/blob/main/LICENSE">CC BY 4.0</a></span><span>General fitness guidance only. Consult a clinician for medical advice.</span></footer>
+<div role="status"></div>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

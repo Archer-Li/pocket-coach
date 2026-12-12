@@ -1,26 +1,52 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pocket Coach — Your Personal AI Fitness Coach | 一条 Prompt，人人都有 AI 私教。</title>
+<title>Pocket Coach 口袋教练 · 你的 AI 健身私教</title>
 <style>{{STYLE}}</style>
-<main>
-<header><b>Pocket Coach · 口袋教练</b><a href="{{OTHER}}" lang="en" hreflang="en">English</a><a href="https://github.com/Archer-Li/pocket-coach">GitHub ↗</a></header>
-<section><div>
-<h1>一条 Prompt，<br>人人都有 <em>AI 私教。</em></h1>
-<div lang="en" style="margin-top:16px;font-weight:600">Pocket Coach — Your Personal AI Fitness Coach<br><span style="font-size:14px;font-weight:400">By <a href="https://github.com/Archer-Li">@Archer-Li</a></span></div>
-<p>把你常用的 AI 变成专属健身与身材管理教练。随口记一餐，按今天的空闲时间安排训练，用几周的记录看清变化。</p>
-<button id="copy">复制完整 Prompt　↗</button><span role="status"></span>
-<small>Pocket Coach 免费。AI 免费额度够用时，额外花费 0 元。</small>
+</head>
+<body>
+<div class="hero">
+<header>
+<div class="brand"><i class="mark" aria-hidden="true"></i>Pocket Coach</div>
+<div class="links"><a href="#day">体验示例</a><a href="{{OTHER}}" hreflang="en">English</a><a href="https://github.com/Archer-Li/pocket-coach">GitHub ↗</a></div>
+</header>
+<div class="intro">
+<h1>你的节奏，<br>你的口袋教练。</h1>
+<p>拍一餐，说说今天的状态，再发张手表截图。让你常用的 AI 结合目标，帮你决定下一餐怎么吃、今晚怎么练。</p>
+<div class="actions"><button class="cta" data-copy>复制完整提示词 <span aria-hidden="true">↗</span></button><a href="#day">看看它怎么判断 ↓</a></div>
+<span class="micro">一条 Prompt，人人都有 AI 私教。免费额度够用，额外花费 0 元。</span>
 </div>
-<article>试试看，你今天想问什么？<nav aria-label="示例对话"><button aria-pressed="true">记饮食</button><button aria-pressed="false">排训练</button><button aria-pressed="false">看趋势</button></nav>
-<div aria-live="polite">
-<aside><blockquote>中午吃了半碗鸡肉面，帮我记一下。</blockquote><strong>Pocket Coach</strong><br>午餐 · 鸡肉面 ½ 碗<br>按普通份量估计，约 270–370 kcal。主要差别在面量和用油。如果是刚才那一碗，我可以直接改原记录。</aside>
-<aside hidden><blockquote>加班了，只剩 20 分钟，有哑铃。</blockquote><strong>Pocket Coach</strong><br>把全身训练缩到 20 分钟。热身 3 分钟，接下来 14 分钟轮流做高脚杯深蹲、地板卧推和单臂划船，每个动作 8–10 次，按需休息。最后 3 分钟放松。</aside>
-<aside hidden><blockquote>今天重了 0.6 kg，这个月白练了吗？</blockquote><strong>Pocket Coach</strong><br>上周平均 75.1 kg，这周 74.8 kg。今天虽然重了，周平均还降了 0.3 kg。月初记录不全，先别急着改目标。</aside>
-</div><div style="font-size:12px;color:#b5d4c9">虚构对话示例 · 营养值为估算</div></article></section>
-<h2>从第一条消息开始</h2>
-<ol><li><em>01　复制，粘贴</em>把完整 Prompt 发给支持长文本的 AI。直接用当前对话就能开始。</li><li><em>02　说说你的目标</em>告诉教练你的身高、体重，想减脂、增肌、维持，还是先记录。</li><li><em>03　记下第一餐</em>想跨对话回顾？在 AI 支持读写时，可以把记录放进自己的 Google Sheets 或本地文件。</li></ol>
-<details><summary>查看完整 Prompt 或手动复制</summary><textarea data-copied=" 已复制，去 AI 对话粘贴吧。" data-manual=" 已选中全文，请手动复制。" readonly aria-label="完整 Prompt">{{PROMPT}}</textarea></details>
-<footer><span>Pocket Coach · <a href="https://github.com/Archer-Li">@Archer-Li</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>AI 平台可能收费。健身建议仅供参考，不能替代医疗诊断。</footer></main>
-<script>{{SCRIPT}}</script></html>
+</div>
+<main>
+<section class="section" id="day">
+<div class="eyebrow">一天的记录 · 虚构示例</div>
+<h2>同样的一天，<br>换个目标试试。</h2>
+<div class="split">
+<div><div class="event"><time>08:10</time><div><b>语音 · 早餐路上</b><p>“巴黎贝甜的鸡肉法棍，名字记不全。还喝了杯中杯拿铁。” 有联网能力时，AI 可按地区查官方菜单，核对品名和份量。</p></div></div>
+<div class="event"><time>12:35</time><div><b>照片 + 文字 · 午餐</b><p>拍下鸡肉饭，再补一句“米饭剩了一半”。按实际吃下的份量，估算约 450–600 kcal，蛋白质 30–40 g。</p></div></div>
+<div class="event"><time>17:40</time><div><b>手表截图 · 跑步</b><p>跑了 38 分钟，平均心率 148 bpm，活动热量约 320 kcal。你说比平时更累，今晚还剩 20 分钟。</p></div></div>
+<div class="event"><time>18:20</time><div><b>视频 · 训练前</b><p>发一段热身深蹲的侧面视频。支持视频的 AI 可以结合画面里可见的动作和你的感受，帮你调整今晚的安排。</p></div></div></div>
+<div class="panel">
+<b id="goal">选择你的目标</b>
+<div class="goals" role="group" aria-labelledby="goal"><button aria-pressed="true" aria-controls="advice0">减脂</button><button aria-pressed="false" aria-controls="advice1">增肌</button><button aria-pressed="false" aria-controls="advice2">备跑</button></div>
+<div class="metric"><span><b>38 min</b>跑步时长</span><span><b>148 bpm</b>平均心率</span><span><b>320 kcal</b>活动热量估算</span></div>
+<div aria-live="polite"><article id="advice0"><h3>今晚，把恢复排在前面。</h3><p>今天的跑步比平时费力，20 分钟可以用来散步和放松。晚餐选鱼、蔬菜和米饭。午餐的米饭已经按半份算，手表估算的 320 kcal 不会自动加进饮食预算。</p></article>
+<article id="advice1" hidden><h3>把腿部训练留到明天。</h3><p>今天已经跑了 38 分钟，又比平时累。如果热身感觉轻松，今晚可以做两组哑铃卧推和划船。午餐约有 30–40 g 蛋白质，晚餐再搭配一份鸡肉和主食。</p></article>
+<article id="advice2" hidden><h3>给下一次跑步留点余力。</h3><p>把今天的耗力感和相似路线的平时心率放在一起看。今晚用 20 分钟轻松走一走，吃顿有主食和蛋白质的晚餐。明早再根据腿部疲劳决定是否跑间歇。</p></article></div>
+</div></div>
+<p class="note">示例中的营养值和活动热量均为估算。语音、照片、视频和联网查询取决于所用 AI。手表数据来自你分享的截图或文字。</p>
+</section>
+<section class="steps section" id="start"><h2>从下一餐开始。</h2>
+<div><h3>粘贴到新的 AI 对话</h3>
+<p>复制完整提示词，发送后告诉教练你的目标。从对话里直接记录，或在 AI 支持读写时选择自己的 Google Sheets 或本地文件。部分 AI 功能可能收费。</p>
+<button class="cta" data-copy>复制完整提示词 <span aria-hidden="true">↗</span></button>
+<details><summary>查看提示词或手动复制</summary><textarea readonly aria-label="复制完整提示词" data-copied="已复制，去 AI 对话粘贴吧。" data-manual="已选中全文，请手动复制。">{{PROMPT}}</textarea></details>
+</div></section>
+</main>
+<footer><span>Pocket Coach · <a href="https://github.com/Archer-Li/pocket-coach">@Archer-Li</a> · <a href="https://github.com/Archer-Li/pocket-coach/blob/main/LICENSE">CC BY 4.0</a></span><span>仅供日常健身参考，不能替代医疗诊断。</span></footer>
+<div role="status"></div>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
