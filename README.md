@@ -1,44 +1,53 @@
 # SheetCoach
 
-**简体中文** · [English README](README.en.md) · [English prompt](dist/coach.en.txt)
+**English** · [简体中文](README.zh-CN.md) · [中文 Prompt](dist/coach.zh-CN.txt)
 
-## 一条 Prompt，人人都有 AI 私教。
+## One prompt. A personal AI fitness coach for everyone.
 
-**SheetCoach — Your Personal AI Fitness Coach**  
 By [@Archer-Li](https://github.com/Archer-Li)
 
-把你常用的 AI 变成专属健身与身材管理教练。**吃了什么，随口记。今天怎么练，按你的时间排。身材有没有变，看几周的趋势。**
+Tell your AI what you ate, how much time you have to train, or what changed on the scale. SheetCoach helps you log meals, fit workouts into your schedule and spot trends over time.
 
-SheetCoach 免费。用你已有的 AI，免费额度够用时，额外花费就是 **0 元**。
+SheetCoach is free. If your AI app's free tier covers your usage, there's no extra cost. Model usage, subscriptions and connected tools may cost extra.
 
-[在线体验](https://archer-li.github.io/sheetcoach/) · [复制中文 Prompt](dist/coach.zh-CN.txt) · [认识 SheetCoach](docs/about.md) · [下载单页介绍（HTML，下载后打开）](dist/SheetCoach.html)
+[Try the English demo](https://archer-li.github.io/sheetcoach/en.html) · [Copy the English prompt](dist/coach.en.txt) · [Download the offline page](dist/SheetCoach.en.html)
 
-## 开始使用
+## Get started
 
-1. 打开 [完整提示词](dist/coach.zh-CN.txt)，复制全文到支持长文本的 AI 对话或项目指令。粘贴至项目指令时，在新对话发送「开始设置」。
-2. 首次引导会确认身高、体重和目标，自动算 BMI。可选择减脂、增肌、维持或先记录，也可填写已定的目标体重。其它信息按需补充。
-3. 选定保存方式后就可以记第一餐。有权限的 Agent 也可以复制 [短安装指令](INSTALL.zh-CN.txt)，一次加载 GitHub 上固定版本的完整提示词。
+1. Open the [full English prompt](dist/coach.en.txt), copy the entire file and paste it into an AI chat that accepts long messages. If you use project instructions, start a new chat and send “Start setup.” An assistant with GitHub access can also use the [short installer](INSTALL.en.txt) to fetch a pinned copy.
+2. Share your height, weight and goal. Choose fat loss, muscle gain, maintenance or tracking only. SheetCoach can calculate BMI when both measurements are available. Skip any details you're not ready to share.
+3. Choose where your records go, then describe your first meal or workout.
 
-首次回复示例（虚构）：
+For example, you could start with this fictional profile.
 
-> 175 cm，75 kg，想减脂，目标 70 kg，时区 Asia/Shanghai。我想用自己的 Google Sheets。
+> I'm 5'9" and 165 lb. I want to build strength. I'm in the Chicago time zone. Let's keep my records in this chat for now.
 
-接下来试试「午饭吃了一碗鸡肉面，大概吃了四分之三」「刚才那碗其实只吃了一半」「今晚只有 20 分钟，还适合练吗？」。助手会区分已吃、计划和更正。
+## Try a conversation
 
-## 选一个保存位置
-
-| 方式 | 怎么开始 |
+| You say | What SheetCoach does |
 | --- | --- |
-| Google Sheets | 在当前 AI 应用连接 Google Drive / Sheets。指定你的表格，或同意创建新表。助手验证 Sheets 读写能力后初始化并回读确认。连接 Drive 后仍可能只有读取权限。 |
-| 本地文件 | 若当前环境支持文件读写，选择一份你控制的 JSON 文件。换会话或设备时提供同一份文件。 |
-| 平台记忆 | 平台支持时，经你明确同意保存选定的偏好、目标或进度摘要。逐条记录可放在表格、本地文件或当前对话。 |
-| 当前对话 | 直接估算并暂存于本对话。可请助手输出可手动保存的记录行。开启新对话时，可把记录一并带过去。 |
+| “I ate about three quarters of a bowl of chicken noodles.” | Estimates calories and macros, including a range for portion uncertainty. |
+| “Actually, I only ate half.” | Revises the same entry and recalculates the estimate. |
+| “How many calories would a smoothie add?” | Estimates the smoothie without logging it. |
+| “I have 20 minutes and two dumbbells. What can I do?” | Suggests a workout that fits the time and equipment. |
+| “How has my weight changed this month?” | Reviews comparable readings, flags missing days and looks at trends. |
 
-你可以随时询问记录写到了哪里。工具或权限不足时，助手会说明哪些步骤已完成，并提供可复制的记录。更换提示词版本时保留原表或文件，再让助手验证结构。
+## Choose where to keep your records
 
-## 维护
+| Option | How it works |
+| --- | --- |
+| Current chat | Start immediately. Ask for a copyable export before moving to a new chat. |
+| Google Sheets | Connect Drive or Sheets in your AI app, then select a spreadsheet or authorize a new one. Drive access alone may be read-only. SheetCoach checks permissions and reads back saved entries. |
+| Local JSON file | If your AI can read and write files, choose a file you control. Bring the latest copy to your next chat or device. |
+| Platform memory | With your consent, supported apps can remember selected goals or preferences. Keep detailed entries in one of the other options. |
 
-模块位于 `prompts/`，构建后的单文件位于 `dist/`。普通用户直接复制即可。维护者运行以下命令重新构建和验证。
+Ask where an entry was saved at any time. If a write fails, the assistant should say so and offer a copyable record. Keep your existing file or spreadsheet when changing languages. Both prompts use the same fields, units and formulas. Reconnect the same log and verify its structure before writing.
+
+Nutrition and device estimates vary. SheetCoach offers general fitness guidance for adults. It cannot diagnose a medical condition.
+
+## Build and test
+
+English modules live in `prompts/en/`. Chinese modules live in `prompts/`. The build shares the spreadsheet schema and formulas between languages and generates standalone prompts and pages.
 
 ```sh
 python scripts/build.py
@@ -46,14 +55,12 @@ python scripts/build.py --check
 python -m unittest discover -s tests
 ```
 
-[表格结构](docs/schema.md) · [数据与权限](docs/privacy.md) · [验收场景](tests/scenarios.md)
+More documentation in Chinese: [Spreadsheet schema](docs/schema.md) · [Privacy and permissions](docs/privacy.md) · [Test scenarios](tests/scenarios.md)
 
-估算精度取决于份量和营养来源。表格公式负责日常汇总，日常记录优先读取必要范围。实际模型开销与数据读写能力随平台和连接器而异。
+## License and attribution
 
-## 许可与署名
-
-Prompt、文档和介绍页文案采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，允许分享、改编和商用。分享时请保留署名、来源和许可链接，改编后请说明改动。个人使用无需在每次对话中展示署名。
+The prompts, documentation and page copy are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including commercially. When sharing, credit the author, link to the source and license, and indicate any changes. You do not need to display attribution in each private chat.
 
 > [SheetCoach](https://github.com/Archer-Li/sheetcoach) by [@Archer-Li](https://github.com/Archer-Li) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-构建脚本、测试代码及网页代码采用 MIT 许可。详见 [LICENSE](LICENSE)。
+The build scripts, tests and website code use the MIT license. See [LICENSE](LICENSE).

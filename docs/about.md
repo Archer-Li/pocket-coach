@@ -34,6 +34,6 @@ By [@Archer-Li](https://github.com/Archer-Li)
 2. 告诉我你的身高、体重和目标。想先了解自己平时吃多少，也可以选「只记录」。
 3. 从当前对话开始即可。有相应读写权限时，也能用自己的 Google Sheets 或本地文件延续记录。
 
-[返回使用指南](../README.md) · [隐私与权限](privacy.md)
+[返回使用指南](../README.zh-CN.md) · [隐私与权限](privacy.md)
 
 营养值为估算。AI 提供日常健身参考，不能替代医疗诊断。
