@@ -11,7 +11,7 @@ By [@Archer-Li](https://github.com/Archer-Li)
 
 Pocket Coach 免费。用你已有的 AI，免费额度够用时，额外花费就是 **0 元**。
 
-[在线体验](https://archer-li.github.io/sheetcoach/) · [复制中文 Prompt](dist/coach.zh-CN.txt) · [认识 Pocket Coach](docs/about.md) · [下载单页介绍（HTML，下载后打开）](dist/SheetCoach.html)
+[在线体验](https://archer-li.github.io/pocket-coach/) · [复制中文 Prompt](dist/coach.zh-CN.txt) · [认识 Pocket Coach](docs/about.md) · [下载单页介绍（HTML，下载后打开）](dist/SheetCoach.html)
 
 ## 开始使用
 
@@ -54,6 +54,6 @@ python -m unittest discover -s tests
 
 Prompt、文档和介绍页文案采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，允许分享、改编和商用。分享时请保留署名、来源和许可链接，改编后请说明改动。个人使用无需在每次对话中展示署名。
 
-> [Pocket Coach](https://github.com/Archer-Li/sheetcoach) by [@Archer-Li](https://github.com/Archer-Li) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+> [Pocket Coach](https://github.com/Archer-Li/pocket-coach) by [@Archer-Li](https://github.com/Archer-Li) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 构建脚本、测试代码及网页代码采用 MIT 许可。详见 [LICENSE](LICENSE)。

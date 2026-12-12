@@ -32,5 +32,5 @@ class LanguageTests(unittest.TestCase):
                 self.assertNotIn("{{", content)
                 field = re.search(r"<textarea[^>]*>(.*?)</textarea>", content, re.S)
                 self.assertEqual(html.unescape(field[1]), prompt)
-                target = other if path.parent.name == "docs" else "https://archer-li.github.io/sheetcoach/" + other
+                target = other if path.parent.name == "docs" else "https://archer-li.github.io/pocket-coach/" + other
                 self.assertIn(f'href="{target}"', content)

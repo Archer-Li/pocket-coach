@@ -10,7 +10,7 @@ Tell your AI what you ate, how much time you have to train, or what changed on t
 
 Pocket Coach is free. If your AI app's free tier covers your usage, there's no extra cost. Model usage, subscriptions and connected tools may cost extra.
 
-[Try the English demo](https://archer-li.github.io/sheetcoach/en.html) · [Copy the English prompt](dist/coach.en.txt) · [Download the offline page](dist/SheetCoach.en.html)
+[Try the English demo](https://archer-li.github.io/pocket-coach/en.html) · [Copy the English prompt](dist/coach.en.txt) · [Download the offline page](dist/SheetCoach.en.html)
 
 ## Get started
 
@@ -61,6 +61,6 @@ More documentation in Chinese: [Spreadsheet schema](docs/schema.md) · [Privacy 
 
 The prompts, documentation and page copy are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including commercially. When sharing, credit the author, link to the source and license, and indicate any changes. You do not need to display attribution in each private chat.
 
-> [Pocket Coach](https://github.com/Archer-Li/sheetcoach) by [@Archer-Li](https://github.com/Archer-Li) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+> [Pocket Coach](https://github.com/Archer-Li/pocket-coach) by [@Archer-Li](https://github.com/Archer-Li) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 The build scripts, tests and website code use the MIT license. See [LICENSE](LICENSE).
