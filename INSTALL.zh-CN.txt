@@ -1,9 +1,9 @@
-请读取 GitHub 仓库 Archer-Li/sheetcoach 的固定提交 57f34b2b800b03e9a203351f6f92235c6abc1214 中的 dist/coach.zh-CN.txt 全文，然后在当前对话中按该提示词开始首次引导。
+请读取 GitHub 仓库 Archer-Li/sheetcoach 的固定提交 d465eece65dddadcaef1434525957b211ecec251 中的 dist/coach.zh-CN.txt 全文，然后在当前对话中按该提示词开始首次引导。
 
-文件地址：https://github.com/Archer-Li/sheetcoach/blob/57f34b2b800b03e9a203351f6f92235c6abc1214/dist/coach.zh-CN.txt
+文件地址：https://github.com/Archer-Li/sheetcoach/blob/d465eece65dddadcaef1434525957b211ecec251/dist/coach.zh-CN.txt
 
 优先使用能访问该仓库的 GitHub 文件读取工具，以固定提交为 ref。只加载此文本。当前环境若无法访问仓库、只能看到摘要，或不能取得全文，请让我直接粘贴完整提示词。不要为此索要访问令牌。
 
 加载后请根据当前会话能力告诉我可用的记录方式，并合并询问首次配置所缺的基础信息。在我选定保存位置之前，现有表格和文件保持未绑定状态。首次引导应在当前对话开始。若没有可验证的跨对话配置能力，请说明下次如何恢复。
 
-SheetCoach · @Archer-Li · https://github.com/Archer-Li/sheetcoach · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Pocket Coach · @Archer-Li · https://github.com/Archer-Li/sheetcoach · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
